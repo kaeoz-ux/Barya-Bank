@@ -51,7 +51,7 @@ Developing Barya provided hands-on experience in translating programming concept
 
 Barya is an academic project developed for educational and demonstration purposes only. It is not affiliated with any financial institution and does not process real financial transactions.
 
-## 👨‍💻 Developer
+## 👩‍💻 Developer
 
 **Kassandra Perdez**
 
