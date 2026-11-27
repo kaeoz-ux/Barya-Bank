@@ -54,9 +54,7 @@ public final class Main {
 
                     case "--data" -> {
                         if (++i == args.length) {
-                            throw new IllegalArgumentException(
-                                    "--data needs a folder path."
-                            );
+                            throw new IllegalArgumentException("--data needs a folder path.");
                         }
 
                         directory = Path.of(args[i]);
@@ -69,13 +67,10 @@ public final class Main {
                                         + "  --no-color   Disable terminal color\n"
                                         + "\nDefault data folder: ./data\n"
                                         + "Type :back to cancel a prompt.");
-
                         return;
                     }
 
-                    default -> throw new IllegalArgumentException(
-                            "Unknown option: " + args[i]
-                    );
+                    default -> throw new IllegalArgumentException("Unknown option: " + args[i]);
                 }
             }
 
@@ -98,8 +93,7 @@ public final class Main {
                     app.home();
 
                 } catch (EndInput exception) {
-                    System.out.println("\nSession closed. "
-                                    + "Completed transactions are saved.");
+                    System.out.println("\nSession closed. " + "Completed transactions are saved.");
                 }
             }
 
@@ -127,14 +121,12 @@ public final class Main {
                     case "2" -> login();
 
                     case "0" -> {
-                        System.out.println("  Ingat! Your completed transactions are saved.");
+                        System.out.println("Ingat! Your completed transactions are saved.");
 
                         return;
                     }
 
-                    default -> warn(
-                            "Choose one of the numbers shown."
-                    );
+                    default -> warn("Choose one of the numbers shown.");
                 }
 
             } catch (Back ignored) {
@@ -144,20 +136,16 @@ public final class Main {
                 warn(exception.getMessage());
 
             } catch (IOException exception) {
-                warn(
-                        "Could not save: "
-                                + exception.getMessage()
-                                + " No banking change was applied."
-                );
+                warn("Could not save: "
+                    + exception.getMessage()
+                    + " No banking change was applied.");
             }
         }
     }
 
     private void register() throws IOException {
-        title(
-                "OPEN AN ACCOUNT",
-                "Start at zero. Build your own pace."
-        );
+        title("OPEN AN ACCOUNT",
+              "Start at zero. Build your own pace.");
 
         String name = ask("Your name (up to 40 characters)");
 
@@ -175,12 +163,10 @@ public final class Main {
 
                 String id = bank.register(name, first);
 
-                info(
-                        "Account created: " + id
-                                + ". Write this number down "
-                                + "before signing in."
-                );
-
+                info("Account created: " + id
+                     + ". Write this number down "
+                     + "before signing in.");
+                
                 return;
 
             } finally {
@@ -219,7 +205,7 @@ public final class Main {
 
             if (attempts >= 3) {
                 warn("Account number or PIN is incorrect. "
-                        + "Please wait 30 seconds before trying again.");
+                     + "Please wait 30 seconds before trying again.");
 
                 try {
                     Thread.sleep(30_000);
@@ -235,9 +221,7 @@ public final class Main {
             }
 
             while (true) {
-                String choice = ask(
-                        "Choose: [1] Try PIN again  [0] Back to main menu"
-                );
+                String choice = ask("Choose: [1] Try PIN again  [0] Back to main menu");
 
                 if (choice.equals("1")) {
                     break;
@@ -257,28 +241,20 @@ public final class Main {
         while (true) {
             Bank.Account account = bank.account(id);
 
-            title(
-                    "YOUR MONEY, AT A GLANCE",
-                    account.name() + "  /  " + account.id()
-            );
+            title("YOUR MONEY, AT A GLANCE",
+                account.name() + "  /  " + account.id());
 
-            System.out.printf(
-                    "  %-24s %s%n",
-                    "Spendable wallet",
-                    ink(Money.format(account.wallet()), "32")
-            );
+            System.out.printf("  %-24s %s%n",
+                              "Spendable wallet", 
+                              ink(Money.format(account.wallet()), "32"));
 
-            System.out.printf(
-                    "  %-24s %s%n",
-                    "Tucked into pockets",
-                    Money.format(account.savings())
-            );
+            System.out.printf("  %-24s %s%n",
+                              "Tucked into pockets",
+                              Money.format(account.savings()) );
 
-            System.out.printf(
-                    "  %-24s %s%n",
-                    "Total owned",
-                    Money.format(account.total())
-            );
+            System.out.printf("  %-24s %s%n",
+                              "Total owned",
+                              Money.format(account.total()));
 
             if (!account.pockets().isEmpty()) {
                 System.out.println();
@@ -288,14 +264,11 @@ public final class Main {
                 }
 
             } else {
-                System.out.println(
-                        "\n  Give your savings a name: "
-                                + "try an Ipon Pocket."
-                );
+                System.out.println("\n  Give your savings a name: "
+                                   + "try an Ipon Pocket.");
             }
 
-            printBox(
-                    "ACCOUNT ACTIONS",
+            printBox("ACCOUNT ACTIONS",
                     "[1] Deposit money",
                     "[2] Withdraw money",
                     "[3] Transfer money",
@@ -304,8 +277,7 @@ public final class Main {
                     "[6] Export transaction history to CSV",
                     "[7] Change PIN",
                     "",
-                    "[0] Sign out"
-            );
+                    "[0] Sign out");
 
             try {
                 switch (ask("Choose")) {
@@ -322,25 +294,19 @@ public final class Main {
                         return;
                     }
 
-                    default -> warn(
-                            "Choose one of the numbers shown."
-                    );
+                    default -> warn("Choose one of the numbers shown.");
                 }
 
             } catch (Back ignored) {
-                info(
-                        "Cancelled. Completed transactions remain saved."
-                );
+                info("Cancelled. Completed transactions remain saved.");
 
             } catch (IllegalArgumentException exception) {
                 warn(exception.getMessage());
 
             } catch (IOException exception) {
-                warn(
-                        "File operation failed: "
-                                + exception.getMessage()
-                                + " Banking changes were not applied."
-                );
+                warn("File operation failed: "
+                     + exception.getMessage()
+                     + " Banking changes were not applied.");
             }
         }
     }
@@ -348,11 +314,9 @@ public final class Main {
     private void cash(String id, boolean deposit)
             throws IOException {
 
-        title(
-                deposit ? "CASH IN" : "CASH OUT",
-                "Simulated cash only; no bank "
-                        + "or payment service is connected."
-        );
+        title(deposit ? "CASH IN" : "CASH OUT",
+              "Simulated cash only; no bank "
+              + "or payment service is connected.");
 
         long amount = amount("Amount in PHP");
         String action = deposit ? "Add " : "Withdraw ";
@@ -372,33 +336,26 @@ public final class Main {
     }
 
     private void send(String id) throws IOException {
-        title(
-                "PASALOAD, BUT FOR YOUR WALLET",
-                "Send to another account in this local app."
-        );
+        title("PASALOAD, BUT FOR YOUR WALLET",
+              "Send to another account in this local app.");
 
         String recipient = ask("Recipient account number")
                 .toUpperCase(Locale.ROOT);
 
         if (recipient.equals(id)) {
-            throw new IllegalArgumentException(
-                    "Choose a different recipient."
-            );
+            throw new IllegalArgumentException("Choose a different recipient.");
         }
 
         Bank.Account to = bank.account(recipient);
 
-        System.out.println(
-                "  Recipient: " + to.name() + " / " + to.id()
-        );
+        System.out.println("  Recipient: " + to.name() + " / " + to.id());
 
         long amount = amount("Amount in PHP");
         String note = ask("Short note (up to 60 characters)");
 
-        if (confirm(
-                "Send " + Money.format(amount)
-                        + " to " + to.name()
-                        + " (" + to.id() + ")?"
+        if (confirm("Send " + Money.format(amount)
+                    + " to " + to.name()
+                    + " (" + to.id() + ")?"
         )) {
             bank.transfer(id, recipient, amount, note);
             receipt(id);
@@ -407,19 +364,15 @@ public final class Main {
 
     private void pockets(String id) throws IOException {
         while (true) {
-            title(
-                    "IPON POCKETS",
-                    "Money with a purpose. "
-                            + "Yours to move back whenever needed."
-            );
+            title("IPON POCKETS",
+                  "Money with a purpose. "
+                  + "Yours to move back whenever needed.");
 
             List<Bank.Pocket> list = bank.account(id).pockets();
 
             if (list.isEmpty()) {
-                System.out.println(
-                        "  No pockets yet. Start with "
-                                + "a goal that matters to you."
-                );
+                System.out.println("  No pockets yet. Start with "
+                                   + "a goal that matters to you.");
             }
 
             for (int i = 0; i < list.size(); i++) {
@@ -427,24 +380,21 @@ public final class Main {
                 showPocket(list.get(i), true);
             }
 
-            printBox(
-                    "SAVINGS GOAL ACTIONS",
+            printBox("SAVINGS GOAL ACTIONS",
                     "[1] Create a savings goal",
                     "[2] Add money to a savings goal",
                     "[3] Move savings back to your wallet",
                     "[4] Save loose centavos (Barya sweep)",
                     "[5] Close a savings goal",
                     "",
-                    "[0] Back to account dashboard"
-            );
+                    "[0] Back to account dashboard");
 
             String choice = ask("Choose");
 
             switch (choice) {
                 case "1" -> {
-                    String name = ask(
-                            "Pocket name (up to 24 characters)"
-                    );
+                    String name = ask("Pocket name (up to 24 characters)"
+);
 
                     long target = amount("Target in PHP");
                     LocalDate date;
@@ -458,16 +408,13 @@ public final class Main {
                             java.time.format.DateTimeParseException
                                     exception
                     ) {
-                        throw new IllegalArgumentException(
-                                "Use a valid date like 2027-06-30."
-                        );
+                        throw new IllegalArgumentException("Use a valid date like 2027-06-30.");
                     }
 
-                    if (confirm(
-                            "Create '" + name
-                                    + "' with target "
-                                    + Money.format(target)
-                                    + " by " + date + "?"
+                    if (confirm("Create '" + name
+                                + "' with target "
+                                + Money.format(target)
+                                + " by " + date + "?"
                     )) {
                         bank.createPocket(id, name, target, date);
                         receipt(id);
@@ -482,8 +429,7 @@ public final class Main {
 
                     String direction = into ? " into " : " out of ";
 
-                    if (confirm(
-                            "Move " + Money.format(amount)
+                    if (confirm("Move " + Money.format(amount)
                                     + direction
                                     + pocket.name() + "?"
                     )) {
@@ -504,19 +450,16 @@ public final class Main {
                     long change = bank.account(id).wallet() % 100;
 
                     if (change == 0) {
-                        info(
-                                "No loose centavos today. "
-                                        + "Your wallet is already "
-                                        + "on a whole peso."
-                        );
+                        info("No loose centavos today. "
+                             + "Your wallet is already "
+                             + "on a whole peso.");
 
                         break;
                     }
 
-                    if (confirm(
-                            "Sweep " + Money.format(change)
-                                    + " into "
-                                    + pocket.name() + "?"
+                    if (confirm("Sweep " + Money.format(change)
+                                + " into "
+                                + pocket.name() + "?"
                     )) {
                         bank.sweep(id, pocket.name());
                         receipt(id);
@@ -526,11 +469,10 @@ public final class Main {
                 case "5" -> {
                     Bank.Pocket pocket = choosePocket(list);
 
-                    if (confirm(
-                            "Close " + pocket.name()
-                                    + " and return "
-                                    + Money.format(pocket.balance())
-                                    + " to your wallet?"
+                    if (confirm("Close " + pocket.name()
+                                + " and return "
+                                + Money.format(pocket.balance())
+                                + " to your wallet?"
                     )) {
                         bank.closePocket(id, pocket.name());
                         receipt(id);
@@ -541,9 +483,7 @@ public final class Main {
                     return;
                 }
 
-                default -> warn(
-                        "Choose one of the numbers shown."
-                );
+                default -> warn("Choose one of the numbers shown.");
             }
         }
     }
@@ -553,9 +493,7 @@ public final class Main {
     ) throws IOException {
 
         if (pockets.isEmpty()) {
-            throw new IllegalArgumentException(
-                    "Create a pocket first."
-            );
+            throw new IllegalArgumentException("Create a pocket first.");
         }
 
         int index;
@@ -566,15 +504,11 @@ public final class Main {
             ) - 1;
 
         } catch (NumberFormatException exception) {
-            throw new IllegalArgumentException(
-                    "Use the number beside the pocket."
-            );
+            throw new IllegalArgumentException("Use the number beside the pocket.");
         }
 
         if (index < 0 || index >= pockets.size()) {
-            throw new IllegalArgumentException(
-                    "That pocket number is not on the list."
-            );
+            throw new IllegalArgumentException("That pocket number is not on the list.");
         }
 
         return pockets.get(index);
@@ -597,19 +531,15 @@ public final class Main {
                 pocket.balance() * 100 / pocket.target()
         );
 
-        System.out.printf(
-                "  %-24s [%s] %3d%%%n",
-                pocket.name(),
-                ink(bar, "36"),
-                percent
-        );
+        System.out.printf("  %-24s [%s] %3d%%%n",
+                          pocket.name(),
+                          ink(bar, "36"),
+                          percent);
 
         if (detail) {
-            System.out.println(
-                    "     " + Money.format(pocket.balance())
-                            + " / " + Money.format(pocket.target())
-                            + " | by " + pocket.deadline()
-            );
+            System.out.println("     " + Money.format(pocket.balance())
+                               + " / " + Money.format(pocket.target())
+                               + " | by " + pocket.deadline());
 
             long remaining = Math.max(
                     0,
@@ -622,70 +552,50 @@ public final class Main {
             );
 
             if (remaining == 0) {
-                System.out.println(
-                        ink(
-                                "     Goal reached. "
-                                        + "That took real discipline!",
-                                "32"
-                        )
-                );
+                System.out.println(ink("     Goal reached. "
+                            + "That took real discipline!",
+                            "32"));
 
             } else if (days <= 0) {
-                System.out.println(
-                        "     Target date reached. "
-                                + "You can keep saving "
-                                + "at your own pace."
-                );
+                System.out.println("     Target date reached. "
+                                   + "You can keep saving "
+                                   + "at your own pace.");
 
             } else {
                 long dailyAmount = (remaining + days - 1) / days;
 
-                System.out.println(
-                        "     Pace guide: "
-                                + Money.format(dailyAmount)
-                                + " / day for " + days
-                                + " days (no interest assumed)."
-                );
+                System.out.println("     Pace guide: "
+                                   + Money.format(dailyAmount)
+                                   + " / day for " + days
+                                   + " days (no interest assumed).");
             }
         }
     }
 
     private void passbook(String id) throws IOException {
-        String filter = ask(
-                "Filter: all / cash / transfers / savings"
-        ).toLowerCase(Locale.ROOT);
+        String filter = ask("Filter: all / cash / transfers / savings").toLowerCase(Locale.ROOT);
 
-        if (!Set.of(
-                "all",
-                "cash",
-                "transfers",
-                "savings"
-        ).contains(filter)) {
-            throw new IllegalArgumentException(
-                    "Use all, cash, transfers, or savings."
-            );
+        if (!Set.of("all",
+                    "cash",
+                    "transfers",
+                    "savings").contains(filter)) {
+            throw new IllegalArgumentException("Use all, cash, transfers, or savings.");
         }
 
         List<Bank.Entry> entries = bank.account(id)
                 .entries()
                 .stream()
                 .filter(entry -> switch (filter) {
-                    case "cash" -> Set.of(
-                            "DEPOSIT",
-                            "WITHDRAW"
-                    ).contains(entry.type());
+                    case "cash" -> Set.of("DEPOSIT",
+                                          "WITHDRAW").contains(entry.type());
 
-                    case "transfers" -> Set.of(
-                            "SEND",
-                            "RECEIVE"
-                    ).contains(entry.type());
+                    case "transfers" -> Set.of("SEND",
+                                               "RECEIVE").contains(entry.type());
 
-                    case "savings" -> Set.of(
-                            "GOAL",
-                            "SAVE",
-                            "UNSAVE",
-                            "CLOSE_GOAL"
-                    ).contains(entry.type());
+                    case "savings" -> Set.of("GOAL",
+                                             "SAVE",
+                                             "UNSAVE",
+                                             "CLOSE_GOAL").contains(entry.type());
 
                     default -> true;
                 })
@@ -696,11 +606,9 @@ public final class Main {
                 )
                 .toList();
 
-        title(
-                "YOUR PASSBOOK",
-                "Newest first | times in Asia/Manila"
-                        + " | internal moves are not spending"
-        );
+        title("YOUR PASSBOOK",
+              "Newest first | times in Asia/Manila"
+              + " | internal moves are not spending");
 
         if (entries.isEmpty()) {
             info("No entries match this filter yet.");
@@ -710,33 +618,24 @@ public final class Main {
         for (int i = 0; i < entries.size(); i++) {
             Bank.Entry entry = entries.get(i);
 
-            System.out.printf(
-                    "  %s  %-10s %s%n",
-                    STAMP.format(entry.time()),
-                    entry.type(),
-                    Money.format(entry.amount())
-            );
+            System.out.printf("  %s  %-10s %s%n",
+                              STAMP.format(entry.time()),
+                              entry.type(),
+                              Money.format(entry.amount()));
 
-            System.out.println(
-                    "    " + entry.note()
-            );
+            System.out.println("    " + entry.note());
 
-            System.out.println(
-                    "    Wallet "
-                            + Money.format(entry.walletAfter())
-                            + " | Total "
-                            + Money.format(entry.totalAfter())
-            );
+            System.out.println("    Wallet "
+                               + Money.format(entry.walletAfter())
+                               + " | Total "
+                               + Money.format(entry.totalAfter()));
 
-            System.out.println(
-                    "    Ref " + entry.reference()
-            );
+            System.out.println("    Ref " + entry.reference());
 
             if ((i + 1) % 5 == 0
                     && i + 1 < entries.size()) {
 
-                if (!ask(
-                        "Enter for more, q to return"
+                if (!ask("Enter for more, q to return"
                 ).isEmpty()) {
                     return;
                 }
@@ -763,12 +662,10 @@ public final class Main {
                 StandardCharsets.UTF_8,
                 StandardOpenOption.CREATE_NEW
         )) {
-            writer.write(
-                    "reference,time_utc,type,"
-                            + "wallet_change_php,"
-                            + "wallet_after_php,"
-                            + "total_after_php,note\n"
-            );
+            writer.write("reference,time_utc,type,"
+                         + "wallet_change_php,"
+                         + "wallet_after_php,"
+                         + "total_after_php,note\n");
 
             for (Bank.Entry entry : account.entries()) {
                 writer.write(
@@ -783,10 +680,8 @@ public final class Main {
             }
         }
 
-        info(
-                "Exported " + account.entries().size()
-                        + " entries to " + file
-        );
+        info("Exported " + account.entries().size()
+             + " entries to " + file);
     }
 
     private static String decimal(long centavos) {
@@ -818,9 +713,7 @@ public final class Main {
             repeat = pin("Repeat new PIN");
 
             if (!Arrays.equals(next, repeat)) {
-                throw new IllegalArgumentException(
-                        "New PINs do not match."
-                );
+                throw new IllegalArgumentException("New PINs do not match.");
             }
 
             if (confirm("Change your PIN?")) {
@@ -848,27 +741,17 @@ public final class Main {
                 account.entries().size() - 1
         );
 
-        System.out.println(
-                ink(
-                        "\n  +--- SAVED TO YOUR PASSBOOK "
-                                + "------------------------------------+",
-                        "32"
-                )
-        );
+        System.out.println(ink("\n  +--- SAVED TO YOUR PASSBOOK "
+                    + "------------------------------------+",
+                    "32"));
 
-        System.out.println(
-                "  " + entry.type() + " | " + entry.note()
-        );
+        System.out.println("  " + entry.type() + " | " + entry.note());
 
-        System.out.println(
-                "  Ref: " + entry.reference()
-        );
+        System.out.println("  Ref: " + entry.reference());
 
-        System.out.println(
-                "  Wallet: " + Money.format(account.wallet())
-                        + " | Total: "
-                        + Money.format(account.total())
-        );
+        System.out.println("  Wallet: " + Money.format(account.wallet())
+                           + " | Total: "
+                           + Money.format(account.total()));
     }
 
     private boolean confirm(String message)
@@ -893,10 +776,7 @@ public final class Main {
         String line;
 
         if (console != null) {
-            line = console.readLine(
-                    "  > %s: ",
-                    label
-            );
+            line = console.readLine("  > %s: ", label);
 
         } else {
             System.out.print("  > " + label + ": ");
@@ -921,10 +801,7 @@ public final class Main {
             return ask(label).toCharArray();
         }
 
-        char[] value = console.readPassword(
-                "  > %s: ",
-                label
-        );
+        char[] value = console.readPassword("  > %s: ", label);
 
         if (value == null) {
             throw new EndInput();
@@ -1010,10 +887,7 @@ public final class Main {
             text = text.substring(split).stripLeading();
         }
 
-        System.out.printf(
-                "| %-" + width + "s |%n",
-                text
-        );
+        System.out.printf("| %-" + width + "s |%n", text);
     }
 
     private String ink(String text, String code) {
@@ -1026,14 +900,10 @@ public final class Main {
     }
 
     private void info(String text) {
-        System.out.println(
-                ink("\n  + " + text, "32")
-        );
+        System.out.println(ink("\n  + " + text, "32"));
     }
 
     private void warn(String text) {
-        System.out.println(
-                ink("\n  ! " + text, "33")
-        );
+        System.out.println(ink("\n  ! " + text, "33"));
     }
 }
