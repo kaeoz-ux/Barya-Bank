@@ -28,3 +28,11 @@ bin/
 
 ### Mac OS ###
 .DS_Store
+
+### Barya Banking App ###
+# Local banking data
+bank.dat
+back.lock
+
+#Temporary files
+*.tmp
